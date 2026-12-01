@@ -1,0 +1,5 @@
+npc.glb: "Gangster 2255" por 00amza
+https://sketchfab.com/3d-models/gangster-2255-2f9e7704dee047a2916c2b9f81c951ff
+Licencia CC-BY 4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+Texturas de juego/texturas/: Poly Haven (polyhaven.com), licencia CC0.

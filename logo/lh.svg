@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="La Huerta">
+  <defs>
+    <linearGradient id="lh-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16394a"/><stop offset="1" stop-color="#08141b"/></linearGradient>
+    <linearGradient id="lh-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe0ec"/><stop offset="1" stop-color="#2aa3b8"/></linearGradient>
+    <linearGradient id="lh-brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#lh-fondo)"/>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#lh-brillo)"/>
+  <rect x="2.75" y="2.75" width="114.5" height="114.5" rx="27.3" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- L -->
+  <path d="M24 20 H40 V82 H98 V98 H24 Z" fill="#f3efe4"/>
+  <!-- H dentro de la esquina de la L -->
+  <rect x="49" y="26" width="12" height="49" rx="1.5" fill="url(#lh-agua)"/>
+  <rect x="85" y="26" width="12" height="49" rx="1.5" fill="url(#lh-agua)"/>
+  <!-- travesano de la H: el rayo verde -->
+  <path d="M61 47 L71 43 L74 50 L85 46 L85 55 L75 59 L72 52 L61 56 Z" fill="#a9ec63"/>
+</svg>

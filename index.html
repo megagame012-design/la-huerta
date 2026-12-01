@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="La Huerta">
+<meta name="theme-color" content="#0e1a22">
+<title>La Huerta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<link rel="icon" href="logo/lh.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/lh-180.png">
+</head>
+<body>
+<canvas id="lienzo"></canvas>
+
+<!-- ============================ HUD ============================ -->
+<div id="hud" class="oculto">
+  <div id="hud-arriba-izq">
+    <div id="hud-fase">DÍA 1</div>
+    <div id="hud-sub"></div>
+    <ul id="objetivos"></ul>
+  </div>
+  <div id="hud-arriba-centro">
+    <div class="barra-titulo">CASA</div>
+    <div class="barra grande"><div id="barra-casa" class="relleno casa"></div><span id="txt-casa"></span></div>
+    <div id="caja-jefe" class="oculto">
+      <div id="nombre-jefe" class="barra-titulo jefe"></div>
+      <div class="barra grande"><div id="barra-jefe" class="relleno jefe"></div></div>
+    </div>
+    <div id="hud-criaturas"></div>
+  </div>
+  <canvas id="minimapa" width="190" height="170"></canvas>
+  <div id="datos"></div>
+
+  <div id="hud-abajo-izq">
+    <div class="fila"><span class="ico">♥</span><div class="barra"><div id="barra-vida" class="relleno vida"></div></div><span id="txt-vida"></span></div>
+    <div class="fila"><span class="ico">⚡</span><div class="barra fina"><div id="barra-aguante" class="relleno aguante"></div></div></div>
+  </div>
+  <div id="hud-abajo-der">
+    <div id="hud-chatarra">⚙ <b id="txt-chatarra">0</b></div>
+    <div id="hud-arma"></div>
+    <div class="fila"><span class="ico agua">💧</span><div class="barra"><div id="barra-agua" class="relleno agua"></div></div><span id="txt-agua"></span></div>
+    <div id="hud-armas"></div>
+  </div>
+
+  <div id="mira"></div>
+  <div id="marca-golpe"></div>
+  <div id="prompt"></div>
+  <div id="aviso"></div>
+  <div id="feed"></div>
+  <div id="relleno-barra" class="oculto"><div></div></div>
+  <div id="construir" class="oculto">
+    <div class="titulo">MODO CONSTRUCCIÓN</div>
+    <div id="lista-construir"></div>
+    <div class="ayuda">Clic: colocar · X: vender · B: salir</div>
+  </div>
+</div>
+<div id="vineta"></div>
+<div id="vineta-barro"></div>
+
+<!-- ============================ MAPA GRANDE ============================ -->
+<div id="mapa-grande" class="oculto"><canvas id="lienzo-mapa" width="760" height="650"></canvas><div class="ayuda">M para cerrar</div></div>
+
+<!-- ============================ MENU ============================ -->
+<div id="menu" class="capa">
+  <div class="marco-menu">
+    <div class="logo-menu"><img src="logo/lh.svg" alt=""><span>LA HUERTA</span></div>
+    <div id="estado-carga">Cargando la casa…</div>
+    <div id="botones-menu" class="oculto">
+      <button id="b-continuar" class="boton principal oculto">Continuar</button>
+      <button id="b-nueva" class="boton">Nueva partida</button>
+      <div id="elegir-dif" class="oculto">
+        <div class="mini">Dificultad</div>
+        <button class="boton dif" data-dif="facil">Fácil</button>
+        <button class="boton dif principal" data-dif="normal">Normal</button>
+        <button class="boton dif" data-dif="dificil">Difícil</button>
+      </div>
+      <button id="b-infinito" class="boton oculto">Modo infinito</button>
+      <button class="boton b-controles">Controles</button>
+      <button class="boton" id="b-manual" onclick="window.open('manual.html', '_blank')">Manual del juego</button>
+      <div class="mini" style="text-transform:none;letter-spacing:0;line-height:1.5;margin-top:10px">Créditos: personaje «Gangster 2255» de 00amza (Sketchfab, CC-BY 4.0) · Texturas de Poly Haven (CC0)</div>
+    </div>
+  </div>
+</div>
+
+<div id="prologo" class="capa oculto"><div id="texto-prologo"></div><div class="ayuda">Clic para continuar</div></div>
+
+<div id="pausa" class="capa oculto">
+  <div class="marco-menu">
+    <div class="titulo-panel">PAUSA</div>
+    <button id="b-seguir" class="boton principal">Seguir jugando</button>
+    <label class="ajuste">Volumen <input id="r-volumen" type="range" min="0" max="1" step="0.05" value="0.6"></label>
+    <label class="ajuste">Sensibilidad del ratón <input id="r-sens" type="range" min="0.0008" max="0.005" step="0.0002" value="0.0022"></label>
+    <button class="boton b-controles">Controles</button>
+    <button id="b-completa" class="boton">Pantalla completa</button>
+    <button id="b-menu" class="boton">Volver al menú</button>
+  </div>
+</div>
+
+<div id="controles" class="capa oculto">
+  <div class="marco-menu ancho">
+    <div class="titulo-panel">CONTROLES</div>
+    <table class="tabla-controles">
+      <tr><td>WASD</td><td>Moverse</td></tr>
+      <tr><td>Ratón · clic</td><td>Mirar / girar · disparar (antes haz clic en la pantalla)</td></tr>
+      <tr><td>↑ ↓</td><td>Andar hacia delante · hacia atrás</td></tr>
+      <tr><td>← →</td><td>Girar</td></tr>
+      <tr><td>Q · Z</td><td>Mirar arriba · abajo</td></tr>
+      <tr><td>Botón derecho + arrastrar</td><td>Girar si el ratón no se queda capturado</td></tr>
+      <tr><td>Mayús</td><td>Correr</td></tr>
+      <tr><td>Botón derecho</td><td>Apuntar</td></tr>
+      <tr><td>Espacio</td><td>Saltar</td></tr>
+      <tr><td>C · Ctrl</td><td>Agacharse (C cambia, Ctrl mientras lo mantienes)</td></tr>
+      <tr><td>T</td><td>Sacar el móvil (mensajes, llamadas, música y radio)</td></tr>
+      <tr><td>1 2 3 4 · rueda</td><td>Cambiar de arma</td></tr>
+      <tr><td>R (mantener)</td><td>Rellenar agua (piscina o grifo)</td></tr>
+      <tr><td>E</td><td>Usar</td></tr>
+      <tr><td>F</td><td>Linterna</td></tr>
+      <tr><td>B</td><td>Construir defensas (de día)</td></tr>
+      <tr><td>M</td><td>Mapa</td></tr>
+      <tr><td>Esc</td><td>Pausa</td></tr>
+    </table>
+    <div class="titulo-panel" style="font-size:30px;margin-top:10px">MANDO DE PS4</div>
+    <table class="tabla-controles">
+      <tr><td>Palanca izquierda · L3</td><td>Moverse · correr</td></tr>
+      <tr><td>L2</td><td>Apuntar (acerca la vista y la mira se pega a las criaturas)</td></tr>
+      <tr><td>Palanca derecha</td><td>Mirar</td></tr>
+      <tr><td>R2</td><td>Disparar (y colocar en modo construcción)</td></tr>
+      <tr><td>✕</td><td>Saltar · aceptar en los menús</td></tr>
+      <tr><td>○</td><td>Usar · volver en los menús</td></tr>
+      <tr><td>□ (mantener)</td><td>Rellenar agua · vender defensa</td></tr>
+      <tr><td>△ · R1 · L1</td><td>Cambiar de arma</td></tr>
+      <tr><td>Cruceta ↑ · ↓</td><td>Linterna · mapa</td></tr>
+      <tr><td>R3</td><td>Agacharse</td></tr>
+      <tr><td>SHARE</td><td>Construir defensas (de día)</td></tr>
+      <tr><td>Cruceta →</td><td>Sacar el móvil (muévete por él con la cruceta, ✕ para elegir, ○ para volver)</td></tr>
+      <tr><td>OPTIONS</td><td>Pausa</td></tr>
+    </table>
+    <div class="titulo-panel" style="font-size:30px;margin-top:10px">PANTALLA TÁCTIL (iPad, tablet, móvil)</div>
+    <table class="tabla-controles">
+      <tr><td>Pulgar izquierdo</td><td>Mover: la palanca aparece donde pones el dedo. Llévala hasta el borde para correr</td></tr>
+      <tr><td>Arrastrar a la derecha</td><td>Mirar (también mientras mantienes Disparar)</td></tr>
+      <tr><td>💧 Disparar · ◎ Apuntar</td><td>Disparar y apuntar (la mira se pega a las criaturas)</td></tr>
+      <tr><td>✕ Saltar · ○ Usar</td><td>Saltar · abrir puertas, teclados y paneles (Usar parpadea cuando hay algo)</td></tr>
+      <tr><td>□ Agua · △ Arma</td><td>Rellenar agua (mantener) · cambiar de arma</td></tr>
+      <tr><td>Botones de arriba</td><td>Agacharse, linterna, construir, mapa, móvil y pausa</td></tr>
+    </table>
+    <div class="mini" style="text-transform:none;letter-spacing:0">El juego detecta solo con qué juegas: si conectas un mando se esconden los botones de la pantalla, y si usas el teclado también.</div>
+    <button id="b-cerrar-controles" class="boton principal">Volver</button>
+  </div>
+</div>
+
+<div id="panel" class="capa oculto">
+  <div class="marco-panel">
+    <div class="cabecera-panel"><div id="titulo-panel" class="titulo-panel"></div><div class="chatarra-panel">⚙ <b id="chatarra-panel">0</b></div></div>
+    <div id="cuerpo-panel"></div>
+    <button id="b-cerrar-panel" class="boton">Cerrar (Esc)</button>
+  </div>
+</div>
+
+<div id="resultado" class="capa oculto">
+  <div class="marco-menu ancho">
+    <div id="titulo-resultado" class="titulo-panel"></div>
+    <div id="cuerpo-resultado"></div>
+    <div id="botones-resultado"></div>
+  </div>
+</div>
+
+<div id="teclado" class="capa oculto">
+  <div class="marco-teclado">
+    <div class="titulo-teclado">CASILLA · ACCESO</div>
+    <div id="pantalla-codigo">_ _ _ _</div>
+    <div class="rejilla-teclas">
+      <button class="tecla" data-k="1">1</button><button class="tecla" data-k="2">2</button><button class="tecla" data-k="3">3</button>
+      <button class="tecla" data-k="4">4</button><button class="tecla" data-k="5">5</button><button class="tecla" data-k="6">6</button>
+      <button class="tecla" data-k="7">7</button><button class="tecla" data-k="8">8</button><button class="tecla" data-k="9">9</button>
+      <button class="tecla gris" data-k="borrar">⌫</button><button class="tecla" data-k="0">0</button><button class="tecla verde" data-k="ok">OK</button>
+    </div>
+    <div id="pista-codigo"></div>
+    <button id="b-cerrar-teclado" class="boton">Cancelar</button>
+  </div>
+</div>
+
+<div id="clic-para-jugar" class="capa transparente oculto"><div class="pildora">Haz clic para seguir</div></div>
+<div id="fundido"></div>
+<div id="girar"><div class="icono-girar">📱</div>Gira el iPad o el móvil: La Huerta se juega en horizontal.</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

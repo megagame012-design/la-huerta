@@ -1,0 +1,568 @@
+<meta charset="utf-8">
+<title>Manual de La Huerta</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Maquetacion: manual de juego nocturno. Indice fijo a la izquierda en pantallas grandes,
+   una sola columna en el movil. Colores sacados del propio juego: noche del monte,
+   agua de la piscina, rayo verde y teja del tejado. */
+:root {
+  --noche: #0e1a22;        /* fondo */
+  --panel: #142530;        /* superficies */
+  --panel-2: #1a303d;
+  --linea: #24404f;
+  --texto: #e6eef0;
+  --suave: #9db3bb;
+  --agua: #4cc6d6;         /* acento principal */
+  --agua-hondo: #1d7f93;
+  --rayo: #a9ec63;         /* solo para el rayo y avisos clave */
+  --teja: #e07b45;         /* secundario: teclas, alertas */
+  --logo: #f1f6f4;
+  --sombra: 0 18px 50px rgba(0, 0, 0, .35);
+  --f-logo: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --f-tit: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --f-txt: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --noche: #f2f5f4; --panel: #ffffff; --panel-2: #e8eff0; --linea: #cdd9dc; --texto: #13232b; --suave: #4b6470;
+    --agua: #0f7f91; --agua-hondo: #0b5f6e; --rayo: #3f8d12; --teja: #b5521e; --logo: #10232c; --sombra: 0 14px 40px rgba(16, 40, 50, .12);
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --noche: #f2f5f4; --panel: #ffffff; --panel-2: #e8eff0; --linea: #cdd9dc; --texto: #13232b; --suave: #4b6470;
+  --agua: #0f7f91; --agua-hondo: #0b5f6e; --rayo: #3f8d12; --teja: #b5521e; --logo: #10232c; --sombra: 0 14px 40px rgba(16, 40, 50, .12);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--noche); color: var(--texto); font: 400 17px/1.62 var(--f-txt); -webkit-font-smoothing: antialiased; }
+a { color: var(--agua); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- portada ---------- */
+.portada { position: relative; overflow: hidden; border-bottom: 1px solid var(--linea);
+  background:
+    radial-gradient(1200px 500px at 70% -10%, color-mix(in srgb, var(--agua) 22%, transparent), transparent 60%),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 80%, var(--noche)), var(--noche));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+.portada .dentro { max-width: 1180px; margin: 0 auto; padding-block: 56px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 28px; }
+.sierra { position: absolute; inset: auto 0 0 0; height: 120px; opacity: .55; pointer-events: none; }
+.logo { display: flex; align-items: center; gap: clamp(14px, 3vw, 26px); color: var(--logo); }
+.logo .mono { width: clamp(72px, 14vw, 120px); height: auto; flex: none; filter: drop-shadow(0 10px 30px rgba(0,0,0,.35)); }
+.logo span { font: 400 clamp(3.4rem, 11vw, 6.6rem)/.9 var(--f-logo); letter-spacing: .07em; }
+.entradilla { max-width: 62ch; font-size: 1.18rem; color: var(--suave); margin: 0; }
+.entradilla b { color: var(--texto); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 600 13px/1 var(--f-tit); letter-spacing: .08em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--linea); color: var(--suave); background: color-mix(in srgb, var(--panel) 70%, transparent); }
+.chip b { color: var(--texto); font-weight: 700; }
+
+/* ---------- estructura ---------- */
+.marco { max-width: 1180px; margin: 0 auto; padding-block: 40px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; align-items: start; }
+@media (max-width: 900px) { .marco { grid-template-columns: minmax(0, 1fr); gap: 24px; } }
+nav.indice { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); font: 500 15px/1.3 var(--f-tit); }
+nav.indice h2 { font: 700 13px var(--f-tit); letter-spacing: .14em; text-transform: uppercase; color: var(--suave); margin: 0 0 10px; }
+nav.indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: cap; }
+nav.indice li { counter-increment: cap; }
+nav.indice a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 8px; color: var(--texto); text-decoration: none; letter-spacing: .02em; }
+nav.indice a::before { content: counter(cap, decimal-leading-zero); font-family: var(--f-mono); font-size: 12px; color: var(--suave); padding-top: 2px; }
+nav.indice a:hover { background: var(--panel); }
+@media (max-width: 900px) {
+  nav.indice { position: static; background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px; }
+  nav.indice ol { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+main { min-width: 0; display: grid; gap: 64px; }
+section { min-width: 0; scroll-margin-top: 24px; }
+.capitulo { font: 600 13px var(--f-mono); letter-spacing: .1em; color: var(--agua); text-transform: uppercase; margin: 0 0 6px; }
+h2 { font: 400 clamp(2.4rem, 5vw, 3.4rem)/1 var(--f-logo); letter-spacing: .02em; margin: 0 0 18px; text-wrap: balance; }
+h3 { font: 700 1.35rem/1.2 var(--f-tit); letter-spacing: .02em; margin: 32px 0 10px; text-wrap: balance; }
+h4 { font: 700 1.05rem/1.2 var(--f-tit); letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; color: var(--agua); }
+p { margin: 0 0 14px; max-width: 68ch; }
+ul, ol.pasos { max-width: 68ch; padding-left: 1.2em; margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+.suave { color: var(--suave); }
+
+/* ---------- cajas de contenido ---------- */
+.cita { border-left: 3px solid var(--rayo); padding: 6px 0 6px 18px; margin: 18px 0; font-style: italic; color: var(--texto); max-width: 64ch; }
+.cita span { display: block; font-style: normal; font: 600 13px var(--f-tit); letter-spacing: .1em; text-transform: uppercase; color: var(--suave); margin-top: 8px; }
+.nota { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; max-width: 72ch; }
+.nota.importante { border-color: color-mix(in srgb, var(--teja) 55%, var(--linea)); }
+.nota h4 { color: var(--teja); }
+.nota p:last-child, .nota ul:last-child { margin-bottom: 0; }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.ficha { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 16px 18px; min-width: 0; }
+.ficha p { font-size: .97rem; margin: 0; }
+.ficha .dato { font: 600 12px var(--f-mono); color: var(--suave); margin-top: 10px; letter-spacing: .03em; }
+
+/* linea del tiempo */
+.tiempo { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; max-width: 74ch; }
+.tiempo li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 18px; padding: 14px 0; border-top: 1px solid var(--linea); margin: 0; }
+.tiempo li:last-child { border-bottom: 1px solid var(--linea); }
+.tiempo .anio { font: 400 2rem/1 var(--f-logo); color: var(--agua); letter-spacing: .03em; }
+.tiempo b { font-family: var(--f-tit); font-size: 1.08rem; letter-spacing: .02em; }
+
+/* tablas */
+.tabla { overflow-x: auto; border: 1px solid var(--linea); border-radius: 14px; background: var(--panel); }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .97rem; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font: 700 12.5px var(--f-tit); letter-spacing: .12em; text-transform: uppercase; color: var(--suave); background: var(--panel-2); }
+td:first-child { white-space: nowrap; }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* teclas y botones del mando */
+kbd { font: 700 12.5px/1 var(--f-mono); display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--linea); border-bottom-width: 3px; color: var(--texto); white-space: nowrap; }
+.ps { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: #20262c; color: #fff; font: 700 14px/1 var(--f-txt); border: 1px solid #3a434b; }
+.ps.x { color: #7fb6ff; } .ps.o { color: #ff6b6b; } .ps.c { color: #ff8fd2; } .ps.t { color: #5fe3a1; }
+.pill { font: 700 12px/1 var(--f-mono); padding: 5px 8px; border-radius: 6px; background: #20262c; color: #e8edf0; border: 1px solid #3a434b; white-space: nowrap; }
+.dos-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.dos-col > div { min-width: 0; }
+.dos-col h3 { margin-top: 0; }
+
+/* pasos numerados (aqui el orden importa) */
+ol.pasos { counter-reset: p; list-style: none; padding: 0; display: grid; gap: 12px; }
+ol.pasos > li { counter-increment: p; display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; margin: 0; }
+ol.pasos > li::before { content: counter(p); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--agua) 18%, transparent); color: var(--agua); font: 700 15px var(--f-mono); border: 1px solid color-mix(in srgb, var(--agua) 45%, transparent); }
+code { font: 500 .88em var(--f-mono); background: var(--panel-2); padding: 2px 6px; border-radius: 5px; border: 1px solid var(--linea); word-break: break-word; }
+
+/* noches */
+.noches { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.noche { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.noche .n { font: 400 2.1rem/1 var(--f-logo); color: var(--agua); }
+.noche b { font-family: var(--f-tit); font-size: 1.05rem; }
+.noche p { font-size: .93rem; margin: 0; color: var(--suave); }
+.noche .pieza { font: 700 11.5px var(--f-mono); color: var(--teja); text-transform: uppercase; letter-spacing: .06em; }
+.noche.final { border-color: color-mix(in srgb, var(--rayo) 55%, var(--linea)); }
+.noche.final .n { color: var(--rayo); }
+
+.pie { border-top: 1px solid var(--linea); padding-block: 28px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); color: var(--suave); font-size: .92rem; }
+.pie .dentro { max-width: 1180px; margin: 0 auto; display: grid; gap: 8px; }
+</style>
+
+<header class="portada">
+  <svg class="sierra" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 L0 78 L90 52 L170 70 L260 30 L340 62 L420 44 L520 74 L610 36 L700 58 L790 18 L880 60 L980 40 L1080 70 L1180 34 L1280 64 L1360 48 L1440 66 L1440 120 Z" fill="var(--panel)"/>
+  </svg>
+  <div class="dentro">
+    <div class="logo" role="img" aria-label="La Huerta"><svg class="mono" viewBox="0 0 120 120" aria-hidden="true">
+  <defs>
+    <linearGradient id="lh-fondo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16394a"/><stop offset="1" stop-color="#08141b"/></linearGradient>
+    <linearGradient id="lh-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe0ec"/><stop offset="1" stop-color="#2aa3b8"/></linearGradient>
+    <linearGradient id="lh-brillo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#lh-fondo)"/>
+  <rect x="2" y="2" width="116" height="116" rx="28" fill="url(#lh-brillo)"/>
+  <rect x="2.75" y="2.75" width="114.5" height="114.5" rx="27.3" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="1.5"/>
+  <!-- L -->
+  <path d="M24 20 H40 V82 H98 V98 H24 Z" fill="#f3efe4"/>
+  <!-- H dentro de la esquina de la L -->
+  <rect x="49" y="26" width="12" height="49" rx="1.5" fill="url(#lh-agua)"/>
+  <rect x="85" y="26" width="12" height="49" rx="1.5" fill="url(#lh-agua)"/>
+  <!-- travesano de la H: el rayo verde -->
+  <path d="M61 47 L71 43 L74 50 L85 46 L85 55 L75 59 L72 52 L61 56 Z" fill="#a9ec63"/>
+</svg><span>LA HUERTA</span></div>
+    <p class="entradilla">El manual oficial. Un juego de acción y defensa en primera persona que pasa en <b>La Huerta</b>, el chalé de la familia: de día recoges chatarra y preparas la casa; de noche la defiendes con agua de lo que baja del monte. Diez noches, una guarida secreta bajo la casilla de la Tita Ana y un plan desesperado llamado <b>Proyecto Diluvio</b>.</p>
+    <div class="chips">
+      <span class="chip"><b>1</b> jugador</span>
+      <span class="chip">Teclado y ratón · <b>mando de PS4</b> · táctil</span>
+      <span class="chip">Ordenador, <b>iPad</b>, tablet y móvil</span>
+      <span class="chip">Diez noches + modo infinito</span>
+    </div>
+  </div>
+</header>
+
+<div class="marco">
+  <nav class="indice" aria-label="Índice">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#historia">La historia</a></li>
+      <li><a href="#personajes">Los personajes</a></li>
+      <li><a href="#como-se-juega">Cómo se juega</a></li>
+      <li><a href="#controles">Controles</a></li>
+      <li><a href="#casilla">La casilla y la guarida</a></li>
+      <li><a href="#armas">Armas, mejoras y defensas</a></li>
+      <li><a href="#criaturas">Criaturas</a></li>
+      <li><a href="#noches">Las diez noches</a></li>
+      <li><a href="#movil">El móvil</a></li>
+      <li><a href="#consejos">Consejos</a></li>
+      <li><a href="#instalar">Instalar y jugar</a></li>
+      <li><a href="#compartir">Compartirlo con tus primos</a></li>
+      <li><a href="#problemas">Si algo falla</a></li>
+      <li><a href="#creditos">Créditos</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- ======================================================= HISTORIA -->
+    <section id="historia">
+      <p class="capitulo">Capítulo 1</p>
+      <h2>La historia</h2>
+      <p>Última semana de julio. Es el verano más seco en cincuenta años: no llueve desde marzo y los pozos del pueblo están bajo mínimos. Por la tarde estalla una tormenta seca sobre la sierra. Ni una gota. Solo un rayo, de un verde que nadie había visto desde 1938.</p>
+      <p>La Tita Ana coge su bici y sale disparada hacia el monte. Antes de irse te deja una nota en la mesa de la pérgola. Al caer la noche, algo se mueve al otro lado de la verja.</p>
+
+      <h3>Lo que pasó antes</h3>
+      <ol class="tiempo">
+        <li><span class="anio">1938</span><div><b>El primer Diluvio.</b> Una sequía terrible seca los pozos y la acequia de la huerta. Cae un rayo verde en el monte y esa noche bajan los Brotes. Los del pueblo los paran soltando de golpe toda el agua de la balsa por la acequia: la huerta entera queda inundada hasta el amanecer. Lo llaman <i>el Diluvio</i>, y el año queda grabado en la piedra del pozo viejo.</div></li>
+        <li><span class="anio">1987</span><div><b>Vuelven, y solo la Tita Ana lo ve.</b> Otro verano de sed, otro rayo verde. Nadie la cree, así que se prepara sola. Debajo de la casilla donde guarda sus bicis empieza a construir un refugio. Lo llama <i>el Taller</i>. Lo apunta todo en un diario.</div></li>
+        <li><span class="anio">Hoy</span><div><b>El tercer verano de sed.</b> El rayo verde ha vuelto a caer. La casilla sigue cerrada con el mismo código: el año del primer Diluvio. Ahora te toca a ti.</div></li>
+      </ol>
+
+      <h3>Qué son y por qué vienen</h3>
+      <p>Bajo la sierra hay una raíz más vieja que el pueblo: <b>el Corazón del Monte</b>. Cuando el monte pasa sed, despierta, y manda a los <b>Brotes</b> (barro, raíz y maleza que andan) a buscar agua. La piscina de La Huerta es el agua más grande en kilómetros a la redonda. Por eso vienen aquí.</p>
+      <p>Y aquí está la clave de todo: <b>el agua quieta los atrae, pero el agua en movimiento los rompe</b>. Un chorro a presión les deshace las raíces. Por eso tus armas son pistolas de agua, mangueras y globos, y por eso el plan final de la Tita Ana es mover toda la piscina de golpe.</p>
+      <blockquote class="cita">«Lo que hicieron en el 38 con la acequia, yo lo he hecho con la piscina. Solo hay agua para una vez.»<span>Diario de la Tita Ana</span></blockquote>
+
+      <h3>El Proyecto Diluvio</h3>
+      <p>La Tita Ana enterró tuberías por todo el patio conectadas a la depuradora. Para que funcione hacen falta tres piezas que escondió por la parcela hace años: <b>la Válvula</b>, <b>la Bomba</b> y <b>el Manómetro</b>. Con las tres montadas, en la última noche podrás activarlo a mano en la depuradora y convertir la parcela entera en un chorro. Solo se puede usar una vez.</p>
+      <p class="suave">La historia completa está repartida en las once páginas del diario de la Tita Ana (se desbloquea una por noche) y en los mensajes que te manda la familia al móvil.</p>
+    </section>
+
+    <!-- ======================================================= PERSONAJES -->
+    <section id="personajes">
+      <p class="capitulo">Capítulo 2</p>
+      <h2>Los personajes</h2>
+      <div class="rejilla">
+        <div class="ficha"><h4>Tú</h4><p>Pasas el verano en La Huerta. Te toca cuidar la casa mientras la Tita Ana está en el monte. Se te ve entero en tercera persona cuando entras en la casilla y en el ascensor.</p></div>
+        <div class="ficha"><h4>La Tita Ana</h4><p>Le encantan las bicicletas: sube al monte en bici, guarda dos en la casilla y hizo los focos de la guarida con sus luces. En 1987 vio a los Brotes y nadie la creyó. Construyó el Taller ella sola. En la guarida te habla desde un holograma.</p></div>
+        <div class="ficha"><h4>Abuelo Santiago</h4><p>Puso la verja en el 79 y presume de que nadie la ha pasado. Conoce la historia del 38 porque se la contó su padre, y es quien te explica de dónde sale el código.</p></div>
+        <div class="ficha"><h4>Abuela María</h4><p>Croquetas en la nevera, la toalla en el tendedero y mucha preocupación. Su suegra contaba «cuentos de viejas» sobre el año 38.</p></div>
+        <div class="ficha"><h4>La familia</h4><p>Isma, Nuria, Santi, Rufino, Juan Carlos, Eloisa, Jorge, Elisa, Santiaguito, Eloy, Guillermo, Alberto y Marina. Te llaman y te escriben con consejos, bromas y alguna pista.</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= COMO SE JUEGA -->
+    <section id="como-se-juega">
+      <p class="capitulo">Capítulo 3</p>
+      <h2>Cómo se juega</h2>
+      <p>Cada partida son <b>diez días con sus diez noches</b>. Arriba a la izquierda tienes siempre la lista de objetivos del día.</p>
+      <div class="dos-col">
+        <div class="ficha">
+          <h4>De día: prepararse</h4>
+          <ul>
+            <li>Recoge la <b>chatarra</b> que hay por el patio (es el dinero del juego).</li>
+            <li>Busca las <b>piezas del Proyecto Diluvio</b> cuando el juego te lo pida.</li>
+            <li>Baja a la <b>guarida</b> a comprar armas y mejoras.</li>
+            <li>Coloca <b>defensas</b> con el modo construcción.</li>
+            <li>Cuando estés listo, toca la <b>campana del porche</b> (o usa la mesa del mapa) para que empiece la noche.</li>
+          </ul>
+        </div>
+        <div class="ficha">
+          <h4>De noche: defender la casa</h4>
+          <ul>
+            <li>Las criaturas bajan del monte y van a por la <b>casa</b> (barra de arriba) y a por ti.</li>
+            <li>Si la vida de la casa llega a cero, pierdes la noche y puedes reintentarla.</li>
+            <li>Si te derriban a ti, también.</li>
+            <li>Al amanecer se te llenan la vida y el agua, aparece chatarra nueva por el patio y se abre una página nueva del diario.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Lo que tienes que vigilar</h3>
+      <div class="tabla"><table>
+        <thead><tr><th>Barra</th><th>Qué es</th><th>Cómo recuperarla</th></tr></thead>
+        <tbody>
+          <tr><td>♥ Vida</td><td>Tu salud (100 al empezar).</td><td>Se llena al amanecer. El botiquín sube el máximo.</td></tr>
+          <tr><td>⚡ Aguante</td><td>Se gasta al correr.</td><td>Se recupera solo si dejas de correr.</td></tr>
+          <tr><td>💧 Agua</td><td>La munición. Cada arma gasta distinto.</td><td>Mantén <kbd>R</kbd> o <span class="ps c">□</span> en la piscina (o en el grifo del porche si lo compras).</td></tr>
+          <tr><td>Casa</td><td>La vida de la casa. Si llega a 0, se acaba la noche.</td><td>Repárala en el banco del laboratorio pagando chatarra. «Reforzar la casa» sube el máximo.</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Dificultad y modo infinito</h3>
+      <p>Al empezar eliges <b>Fácil</b> (criaturas con un 30 % menos de vida y un 40 % menos de daño, y un 20 % más de chatarra), <b>Normal</b> o <b>Difícil</b> (un 35 % más de vida y un 40 % más de daño). Al ganar la décima noche se desbloquea el <b>modo infinito</b>: noches cada vez más duras para batir tu récord.</p>
+      <p>La partida se guarda sola al empezar cada día, y también cuando descansas en la cápsula del dormitorio de la guarida. Desde el menú, <b>Continuar</b> te devuelve a donde lo dejaste.</p>
+    </section>
+
+    <!-- ======================================================= CONTROLES -->
+    <section id="controles">
+      <p class="capitulo">Capítulo 4</p>
+      <h2>Controles</h2>
+      <p>Haz clic en la pantalla del juego para que capture el ratón. Si conectas un mando de PS4 (por cable o Bluetooth) y pulsas cualquier botón, el juego lo detecta solo y lo indica en pantalla.</p>
+      <div class="dos-col">
+        <div>
+          <h3>Teclado y ratón</h3>
+          <div class="tabla"><table>
+            <tbody>
+              <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></td><td>Moverse</td></tr>
+              <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Andar hacia delante o hacia atrás</td></tr>
+              <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Girar</td></tr>
+              <tr><td><kbd>Q</kbd> <kbd>Z</kbd></td><td>Mirar arriba / abajo</td></tr>
+              <tr><td>Ratón</td><td>Mirar y apuntar</td></tr>
+              <tr><td>Clic izquierdo</td><td>Disparar (y colocar en modo construcción)</td></tr>
+              <tr><td>Clic derecho</td><td>Apuntar (acerca la vista)</td></tr>
+              <tr><td><kbd>Mayús</kbd></td><td>Correr</td></tr>
+              <tr><td><kbd>Espacio</kbd></td><td>Saltar</td></tr>
+              <tr><td><kbd>C</kbd> · <kbd>Ctrl</kbd></td><td>Agacharse (C cambia; Ctrl mientras lo mantienes)</td></tr>
+              <tr><td><kbd>E</kbd></td><td>Usar (puertas, teclados, paneles…)</td></tr>
+              <tr><td><kbd>R</kbd> (mantener)</td><td>Rellenar agua</td></tr>
+              <tr><td><kbd>1</kbd>–<kbd>4</kbd> · rueda</td><td>Cambiar de arma</td></tr>
+              <tr><td><kbd>F</kbd></td><td>Linterna</td></tr>
+              <tr><td><kbd>B</kbd></td><td>Modo construcción (de día)</td></tr>
+              <tr><td><kbd>X</kbd></td><td>Vender defensa (en construcción)</td></tr>
+              <tr><td><kbd>T</kbd></td><td>Sacar o guardar el móvil</td></tr>
+              <tr><td><kbd>M</kbd></td><td>Mapa grande</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Pausa (volumen y sensibilidad)</td></tr>
+            </tbody>
+          </table></div>
+          <p class="suave" style="margin-top:10px">Si el ratón no se queda capturado, mantén el botón derecho y arrastra para girar.</p>
+        </div>
+        <div>
+          <h3>Mando de PS4</h3>
+          <div class="tabla"><table>
+            <tbody>
+              <tr><td><span class="pill">Palanca izq.</span></td><td>Moverse · pulsada (<span class="pill">L3</span>) para correr</td></tr>
+              <tr><td><span class="pill">Palanca der.</span></td><td>Mirar</td></tr>
+              <tr><td><span class="pill">R2</span></td><td>Disparar · colocar defensa</td></tr>
+              <tr><td><span class="pill">L2</span></td><td>Apuntar: acerca la vista y la mira se pega a las criaturas</td></tr>
+              <tr><td><span class="ps x">✕</span></td><td>Saltar · aceptar en los menús</td></tr>
+              <tr><td><span class="ps o">○</span></td><td>Usar · volver atrás en los menús y en el móvil</td></tr>
+              <tr><td><span class="ps c">□</span> (mantener)</td><td>Rellenar agua · vender defensa</td></tr>
+              <tr><td><span class="ps t">△</span> · <span class="pill">R1</span> · <span class="pill">L1</span></td><td>Cambiar de arma</td></tr>
+              <tr><td><span class="pill">R3</span></td><td>Agacharse</td></tr>
+              <tr><td><span class="pill">Cruceta ↑</span></td><td>Linterna</td></tr>
+              <tr><td><span class="pill">Cruceta ↓</span></td><td>Mapa</td></tr>
+              <tr><td><span class="pill">Cruceta →</span></td><td>Sacar el móvil</td></tr>
+              <tr><td><span class="pill">SHARE</span></td><td>Modo construcción (de día)</td></tr>
+              <tr><td><span class="pill">OPTIONS</span></td><td>Pausa</td></tr>
+            </tbody>
+          </table></div>
+          <p class="suave" style="margin-top:10px">En el móvil y en los menús te mueves con la cruceta o la palanca, eliges con <span class="ps x">✕</span> y vuelves con <span class="ps o">○</span>.</p>
+        </div>
+      </div>
+      <h3>Pantalla táctil: iPad, tablet y móvil</h3>
+      <div class="tabla"><table>
+        <tbody>
+          <tr><td>Pulgar izquierdo</td><td>Palanca de mover: aparece donde pones el dedo. Llévala más allá del borde para correr.</td></tr>
+          <tr><td>Arrastrar a la derecha</td><td>Mirar (también mientras mantienes Disparar).</td></tr>
+          <tr><td>💧 Disparar · ◎ Apuntar</td><td>Disparar y apuntar; la mira se pega a las criaturas.</td></tr>
+          <tr><td>✕ Saltar · ○ Usar</td><td>Saltar · abrir puertas y paneles (Usar parpadea cuando hay algo).</td></tr>
+          <tr><td>□ Agua · △ Arma</td><td>Rellenar (mantener) · cambiar de arma.</td></tr>
+          <tr><td>Fila de arriba</td><td>Agacharse, linterna, construir, mapa, móvil y pausa.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="nota" style="margin-top:14px"><h4>Se adapta solo</h4><p>Si conectas un mando, juegas con mando y se esconden los botones de la pantalla. Si tocas la pantalla, aparecen. Si usas el teclado o el ratón, desaparecen. Se juega en horizontal; en la pausa hay un botón de pantalla completa.</p></div>
+    </section>
+
+    <!-- ======================================================= CASILLA -->
+    <section id="casilla">
+      <p class="capitulo">Capítulo 5</p>
+      <h2>La casilla y la guarida</h2>
+      <p>La casilla es la caseta blanca del fondo de la parcela, junto a la depuradora. Por fuera parece un trastero. Por dentro, también… hasta que marcas el código.</p>
+      <ol class="pasos">
+        <li><div><b>Lee la nota</b> de la mesa de la pérgola. Ahí está el código: <b>1938</b>, el año del primer Diluvio.</div></li>
+        <li><div><b>Abre la puerta</b> de la casilla con <kbd>E</kbd> / <span class="ps o">○</span>. Por el hueco ya ves el interior: estanterías llenas de botes, las bicis de la Tita, sillas apiladas y una bombilla encendida.</div></li>
+        <li><div><b>Entra andando.</b> Al pasar, la puerta se cierra sola detrás de ti. Para salir, ábrela desde dentro: por el hueco verás el patio y podrás salir andando.</div></li>
+        <li><div><b>Marca el código</b> en el teclado que hay dentro, junto a la puerta. Con el mando: cruceta para elegir número y <span class="ps x">✕</span> para pulsarlo.</div></li>
+        <li><div><b>La casilla se transforma.</b> La puerta se enclava, salta la alarma roja, los trastos resultan ser hologramas y se deshacen, bajan las persianas blindadas y la cabina desciende como un ascensor. Lo ves todo en tercera persona.</div></li>
+        <li><div><b>Bienvenido al Taller.</b> Al abrirse las puertas vuelves a primera persona. Para volver arriba, usa el panel del ascensor dentro de la cabina: la animación se repite al revés y los trastos vuelven a aparecer.</div></li>
+      </ol>
+      <h3>Las salas</h3>
+      <div class="rejilla">
+        <div class="ficha"><h4>Centro de mando</h4><p>La mesa del mapa con la parcela en directo (desde aquí también puedes empezar la noche), las pantallas de estado, el monitor de la cámara de seguridad del patio y el holograma de la Tita Ana con su bici.</p></div>
+        <div class="ficha"><h4>Armería</h4><p>El armero: compra y equipa las armas de agua.</p></div>
+        <div class="ficha"><h4>Laboratorio</h4><p>El banco de trabajo: mejoras para ti y para la casa, y reparar la casa, a cambio de chatarra.</p></div>
+        <div class="ficha"><h4>Sala del Diluvio</h4><p>La maquinaria del Proyecto Diluvio y el contador de piezas encontradas.</p></div>
+        <div class="ficha"><h4>Archivo</h4><p>El diario de la Tita Ana. Una página nueva por cada noche que sobrevives.</p></div>
+        <div class="ficha"><h4>Dormitorio</h4><p>La cápsula de descanso: guarda la partida cuando quieras (además se guarda sola cada mañana).</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= ARMAS -->
+    <section id="armas">
+      <p class="capitulo">Capítulo 6</p>
+      <h2>Armas, mejoras y defensas</h2>
+      <h3>Armas de agua (armero)</h3>
+      <div class="tabla"><table>
+        <thead><tr><th>Arma</th><th>Para qué sirve</th><th>Precio</th><th>Desde</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>1</kbd> Pistola de agua</td><td>Disparos rápidos. Gasta poca agua. Lleva mira de punto rojo.</td><td class="num">gratis</td><td class="num">día 1</td></tr>
+          <tr><td><kbd>2</kbd> Manguera a presión</td><td>Chorro continuo: mucho daño de cerca y empuja. Gasta mucha agua.</td><td class="num">150 ⚙</td><td class="num">día 2</td></tr>
+          <tr><td><kbd>3</kbd> Globos de agua</td><td>Se lanzan en arco. Daño en área y frenan.</td><td class="num">100 ⚙</td><td class="num">día 3</td></tr>
+          <tr><td><kbd>4</kbd> Rociador doble</td><td>Escopeta de agua: siete chorros a la vez.</td><td class="num">350 ⚙</td><td class="num">día 6</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Mejoras (banco de trabajo)</h3>
+      <div class="tabla"><table>
+        <thead><tr><th>Mejora</th><th>Efecto</th></tr></thead>
+        <tbody>
+          <tr><td>Depósito</td><td>+50 de agua</td></tr>
+          <tr><td>Presión</td><td>+20 % de daño</td></tr>
+          <tr><td>Botas</td><td>+8 % de velocidad y +30 de aguante</td></tr>
+          <tr><td>Botiquín</td><td>+25 de vida máxima</td></tr>
+          <tr><td>Reforzar la casa</td><td>+150 de vida máxima de la casa</td></tr>
+          <tr><td>Grifo del porche</td><td>Un segundo sitio para rellenar agua, junto al porche</td></tr>
+          <tr><td>Imán</td><td>Recoges la chatarra desde más lejos</td></tr>
+          <tr><td>Linterna UV</td><td>La linterna revela y quema a las Sombras (desde el día 6)</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Defensas (modo construcción, solo de día)</h3>
+      <p>Pulsa <kbd>B</kbd> o <span class="pill">SHARE</span>, elige la defensa y colócala con clic o <span class="pill">R2</span>. Para venderla, apunta y pulsa <kbd>X</kbd> o mantén <span class="ps c">□</span>.</p>
+      <div class="rejilla">
+        <div class="ficha"><h4>Aspersor</h4><p>Torreta que dispara agua sola.</p><div class="dato">120 ⚙</div></div>
+        <div class="ficha"><h4>Barro pegajoso</h4><p>Charco que frena a las criaturas.</p><div class="dato">40 ⚙</div></div>
+        <div class="ficha"><h4>Valla de palés</h4><p>Corta el paso; la rompen a golpes.</p><div class="dato">60 ⚙</div></div>
+        <div class="ficha"><h4>Foco</h4><p>Revela y frena a las Sombras. Hecho con luces de bici.</p><div class="dato">90 ⚙ · desde el día 6</div></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= CRIATURAS -->
+    <section id="criaturas">
+      <p class="capitulo">Capítulo 7</p>
+      <h2>Criaturas</h2>
+      <p>Todas son Brotes del Corazón del Monte: barro y raíz con grietas que brillan. Cuanto más grandes, más chatarra sueltan.</p>
+      <div class="rejilla">
+        <div class="ficha"><h4>Brotín</h4><p>El más común. Pequeño y rápido. Llega en grupos.</p><div class="dato">Vida 34</div></div>
+        <div class="ficha"><h4>Zarzón</h4><p>Grande y cubierto de pinchos. Lento, pero pega muy fuerte. La manguera lo desarma.</p><div class="dato">Vida 170</div></div>
+        <div class="ficha"><h4>Saltarín</h4><p>No necesita puertas: salta los setos y las tapias. Vigila todos los lados.</p><div class="dato">Vida 44</div></div>
+        <div class="ficha"><h4>Escupebarro</h4><p>Se queda lejos y escupe bolas de barro que te frenan. Ve a por él primero.</p><div class="dato">Vida 62</div></div>
+        <div class="ficha"><h4>Sombra</h4><p>Casi invisible, pegada a los setos. Sin luz apenas le haces daño: linterna y focos.</p><div class="dato">Vida 52</div></div>
+        <div class="ficha"><h4>Topo de barro</h4><p>Viaja bajo tierra (verás un montículo) y sale junto a la casa o junto a ti.</p><div class="dato">Vida 70</div></div>
+        <div class="ficha"><h4>Zarza Madre</h4><p>Jefa. Una zarza del tamaño de un coche que suelta hijos. Antes de golpear, el suelo brilla: apártate.</p><div class="dato">Vida 1500</div></div>
+        <div class="ficha"><h4>El Corazón del Monte</h4><p>El jefe final. Cuando su corteza se endurece el agua normal no le hace nada: es el momento del Proyecto Diluvio.</p><div class="dato">Vida 6000</div></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= NOCHES -->
+    <section id="noches">
+      <p class="capitulo">Capítulo 8</p>
+      <h2>Las diez noches</h2>
+      <p>Algunas noches no empiezan hasta que encuentras una pieza del Proyecto Diluvio. El juego te dice dónde buscarla.</p>
+      <div class="noches">
+        <div class="noche"><span class="n">1</span><b>Algo entre los setos</b><p>Primeros Brotes. Solo la pistola de agua.</p></div>
+        <div class="noche"><span class="n">2</span><b>Más de los que crees</b><p>Vienen más, y algunos son grandes.</p></div>
+        <div class="noche"><span class="n">3</span><b>Saltan los setos</b><p>Llegan los Saltarines por todos lados.</p><span class="pieza">Antes: la Válvula</span></div>
+        <div class="noche"><span class="n">4</span><b>Barro que escupe</b><p>Escupebarros a distancia.</p></div>
+        <div class="noche"><span class="n">5</span><b>La Zarza Madre</b><p>El primer jefe baja del monte.</p></div>
+        <div class="noche"><span class="n">6</span><b>Sombras</b><p>Criaturas que casi no se ven. Luz.</p><span class="pieza">Antes: la Bomba</span></div>
+        <div class="noche"><span class="n">7</span><b>Bajo tierra</b><p>Los Topos salen junto a la casa… o junto a ti.</p></div>
+        <div class="noche"><span class="n">8</span><b>Todos a la vez</b><p>El monte manda todo lo que tiene.</p></div>
+        <div class="noche"><span class="n">9</span><b>La última noche tranquila</b><p>Dos Zarzas Madre a la vez.</p><span class="pieza">Antes: el Manómetro</span></div>
+        <div class="noche final"><span class="n">10</span><b>El Corazón del Monte</b><p>El final. Activa el Proyecto Diluvio en la depuradora cuando su corteza se endurezca.</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= MOVIL -->
+    <section id="movil">
+      <p class="capitulo">Capítulo 9</p>
+      <h2>El móvil</h2>
+      <p>Sácalo con <kbd>T</kbd> o con la <span class="pill">Cruceta →</span>. Se guarda igual, con <kbd>Esc</kbd> o tocando fuera.</p>
+      <div class="rejilla">
+        <div class="ficha"><h4>💬 Mensajes</h4><p>La familia te escribe cada día (y algunas noches). Traen la historia, consejos y pistas. Puedes contestar con respuestas rápidas y te responden. Un globo rojo indica los que no has leído.</p></div>
+        <div class="ficha"><h4>📞 Teléfono</h4><p>Llama a cualquiera de tus dieciséis contactos. A veces no lo cogen.</p></div>
+        <div class="ficha"><h4>🎵 Música</h4><p>Tus propias canciones: mete archivos MP3 en la carpeta <code>juego/musica</code> y aparecerán aquí.</p></div>
+        <div class="ficha"><h4>📻 Radio</h4><p>Emisoras en directo por internet: canción española, boleros, rumba y éxitos de siempre.</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= CONSEJOS -->
+    <section id="consejos">
+      <p class="capitulo">Capítulo 10</p>
+      <h2>Consejos</h2>
+      <ul>
+        <li>Rellena el agua <b>antes</b> de tocar la campana. A mitad de la noche cuesta mucho.</li>
+        <li>Pon los aspersores cerca de la <b>verja</b>, que es por donde entra casi todo, y las vallas para que se queden quietos delante.</li>
+        <li>Con <span class="pill">L2</span> la mira se pega sola a las criaturas: úsala con el mando.</li>
+        <li>Agáchate detrás de los setos y las criaturas tardarán más en verte.</li>
+        <li>Mata primero a los Escupebarros y a los hijos de la Zarza Madre.</li>
+        <li>Si te rodean, súbete a algo y dispara desde arriba.</li>
+        <li>Guarda chatarra para el rociador doble (día 6): es lo mejor contra los grupos.</li>
+        <li>En la noche 10 no gastes el Diluvio antes de tiempo. Espera a que la corteza del Corazón se endurezca.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================= INSTALAR -->
+    <section id="instalar">
+      <p class="capitulo">Capítulo 11</p>
+      <h2>Instalar y jugar</h2>
+      <p>La Huerta funciona en el navegador. No hay que instalar nada raro: solo hace falta un ordenador con <b>Chrome</b> o <b>Edge</b> (también vale Safari) y una tarjeta gráfica normal. Con internet se cargan los gráficos y la radio.</p>
+      <h3>En tu Mac (la copia de casa)</h3>
+      <ol class="pasos">
+        <li><div>Abre la carpeta <code>LA HUERTA</code>.</div></li>
+        <li><div>Haz doble clic en <b>JUGAR.command</b>. La primera vez el Mac puede decir que no puede comprobar el desarrollador: haz clic derecho sobre el archivo → <b>Abrir</b> → <b>Abrir</b>. Si te pide instalar las «herramientas de línea de comandos», acepta (es gratis y solo pasa una vez).</div></li>
+        <li><div>Se abre una ventana de Terminal y, en un segundo, el juego en el navegador (en la dirección <code>http://localhost:8765/juego/</code>).</div></li>
+        <li><div>Para cerrar el juego, cierra la pestaña y la ventana de Terminal.</div></li>
+      </ol>
+      <div class="nota" style="margin-top:16px">
+        <h4>¿Por qué no basta con abrir index.html?</h4>
+        <p>Los navegadores no dejan cargar modelos 3D desde un archivo suelto. JUGAR.command arranca un pequeño servidor en tu propio ordenador para que todo cargue bien. No sale nada a internet.</p>
+      </div>
+      <h3>En iPad, tablet o móvil</h3>
+      <p>Abre el enlace del juego en Safari o Chrome y pon el aparato en horizontal. Para tenerlo como una app con el icono LH: en Safari, botón Compartir → <b>Añadir a pantalla de inicio</b>. Un mando de PS4 se conecta por Bluetooth (mantén PS + SHARE hasta que parpadee) y el juego lo detecta solo.</p>
+      <h3>Personalizarlo</h3>
+      <ul>
+        <li><b>Tus canciones:</b> copia MP3 en <code>juego/musica</code>.</li>
+        <li><b>Tus fotos:</b> pon <code>camiseta.jpg</code> (la camiseta del tendedero) y <code>cuadro.jpg</code> (los dos cuadros azules) en <code>juego/fotos</code>.</li>
+      </ul>
+    </section>
+
+    <!-- ======================================================= COMPARTIR -->
+    <section id="compartir">
+      <p class="capitulo">Capítulo 12</p>
+      <h2>Compartirlo con tus primos</h2>
+      <p>Lo más fácil es subir el juego a una web gratuita y mandarles un enlace secreto. Ellos no tienen que instalar nada: abren el enlace y juegan, con teclado y ratón o con su mando de PS4.</p>
+      <h3>Paso 1 · Preparar el archivo</h3>
+      <p>Haz doble clic en <b>PREPARAR_PUBLICACION.command</b>. Se crea <code>LaHuerta_web.zip</code> (unos 110 MB) en la misma carpeta.</p>
+      <div class="nota importante">
+        <h4>Privacidad</h4>
+        <p>Por defecto el paquete <b>no</b> lleva tus fotos familiares (<code>juego/fotos</code>) ni tus canciones (<code>juego/musica</code>), que tienen derechos de autor. La radio sí funciona online. Si quieres que salgan las fotos, abre PREPARAR_PUBLICACION.command con TextEdit y borra la línea <code>rm -rf publicar/fotos</code>; en ese caso publícalo siempre en privado.</p>
+      </div>
+      <h3>Paso 2 · Subirlo a itch.io (recomendado)</h3>
+      <ol class="pasos">
+        <li><div>Crea una cuenta gratis en <a href="https://itch.io" target="_blank" rel="noopener">itch.io</a> (botón <i>Register</i>).</div></li>
+        <li><div>Arriba a la derecha, en tu nombre: <b>Upload new project</b>.</div></li>
+        <li><div><b>Title:</b> La Huerta · <b>Kind of project:</b> HTML.</div></li>
+        <li><div>En <b>Uploads</b> sube <code>LaHuerta_web.zip</code> y marca <i>This file will be played in the browser</i>.</div></li>
+        <li><div>En <b>Embed options</b> pon 1280 × 720, marca <i>Mobile friendly</i> (horizontal) y <i>Fullscreen button</i>. Como portada sube <code>juego/logo/lh-512.png</code>.</div></li>
+        <li><div>En <b>Visibility &amp; access</b> elige <b>Draft</b> y copia la <b>Secret URL</b> (o <i>Restricted</i> con contraseña). Así solo entra quien tenga el enlace.</div></li>
+        <li><div>Pulsa <b>Save</b> y manda el enlace por WhatsApp a tus primos.</div></li>
+      </ol>
+      <h3>Paso 3 · Ellos juegan</h3>
+      <p>Abren el enlace en un ordenador (Chrome o Edge), un iPad o una tablet, pulsan <i>Run game</i> y el botón de pantalla completa. En pantallas táctiles aparecen los controles en pantalla.</p>
+      <h3>Otra opción: Netlify</h3>
+      <p>Entra en <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a> y arrastra la carpeta <code>publicar</code> que crea el paso 1. Te da un enlace al momento (crea una cuenta gratuita para que no caduque).</p>
+      <h3>Cuando lo actualices</h3>
+      <p>Vuelve a hacer doble clic en PREPARAR_PUBLICACION.command. En itch.io, en <i>Edit game</i>, borra el zip antiguo, sube el nuevo y guarda. El enlace no cambia.</p>
+    </section>
+
+    <!-- ======================================================= PROBLEMAS -->
+    <section id="problemas">
+      <p class="capitulo">Capítulo 13</p>
+      <h2>Si algo falla</h2>
+      <div class="tabla"><table>
+        <thead><tr><th>Problema</th><th>Solución</th></tr></thead>
+        <tbody>
+          <tr><td>Se queda en «Cargando la casa…»</td><td>Comprueba que tienes internet y recarga la página. En el Mac, abre siempre con JUGAR.command.</td></tr>
+          <tr><td>No puedo girar con el ratón</td><td>Haz clic dentro del juego. Si aun así no se captura, mantén el botón derecho y arrastra, o usa <kbd>←</kbd> <kbd>→</kbd> y <kbd>Q</kbd> <kbd>Z</kbd>.</td></tr>
+          <tr><td>No detecta el mando</td><td>Conéctalo antes de abrir el juego y pulsa cualquier botón. Funciona mejor en Chrome o Edge.</td></tr>
+          <tr><td>Va a tirones</td><td>Cierra otras pestañas. El juego baja la resolución solo si el ordenador va justo. Mejor con el portátil enchufado.</td></tr>
+          <tr><td>La radio no suena</td><td>Hace falta internet. Si una emisora no responde, prueba otra.</td></tr>
+          <tr><td>No encuentro una pieza</td><td>Mira el mapa (<kbd>M</kbd>): la lista de objetivos dice por dónde buscar.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ======================================================= CREDITOS -->
+    <section id="creditos">
+      <p class="capitulo">Capítulo 14</p>
+      <h2>Créditos</h2>
+      <ul>
+        <li>Idea, casa y familia: <b>la familia de La Huerta</b>.</li>
+        <li>Personaje protagonista: «Gangster 2255» de <b>00amza</b> (Sketchfab, licencia CC-BY 4.0).</li>
+        <li>Texturas: <b>Poly Haven</b> (CC0).</li>
+        <li>Motor gráfico: <b>three.js</b>. Modelo de la casa hecho en <b>Blender</b>.</li>
+        <li>Radio: emisoras públicas a través de <b>radio-browser.info</b>.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer class="pie"><div class="dentro">
+  <span>La Huerta · Manual de juego.</span>
+  <span>Hecho para jugar en familia. Si lo compartes, mejor con enlace secreto.</span>
+</div></footer>
