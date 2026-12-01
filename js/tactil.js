@@ -28,20 +28,19 @@ let ratonMovido = 0;
 addEventListener('mousemove', (e) => { if (e.movementX || e.movementY) { if (++ratonMovido > 6) { toque.activo = false; ratonMovido = 0; } } }, true);
 
 const BOTONES = [
-  { b: B.R2, id: 'disparar', txt: 'Disparar', ico: '💧', clase: 'grande' },
-  { b: B.L2, id: 'apuntar', txt: 'Apuntar', ico: '◎' },
-  { b: B.CRUZ, id: 'saltar', txt: 'Saltar', ico: '✕', color: '#7fb6ff' },
-  { b: B.CIRCULO, id: 'usar', txt: 'Usar', ico: '○', color: '#ff6b6b' },
-  { b: B.CUADRADO, id: 'agua', txt: 'Agua', ico: '□', color: '#ff8fd2' },
-  { b: B.TRIANGULO, id: 'arma', txt: 'Arma', ico: '△', color: '#5fe3a1' },
+  { b: B.R2, id: 'disparar', txt: 'Disparar', ico: '💦', clase: 'grande' },
+  { b: B.CIRCULO, id: 'usar', txt: 'Usar', ico: '✋' },
+  { b: B.CUADRADO, id: 'agua', txt: 'Rellenar', ico: '💧' },
+  { b: B.CRUZ, id: 'saltar', txt: 'Saltar', ico: '⬆' },
+  { b: B.TRIANGULO, id: 'arma', txt: 'Arma', ico: '🔄' },
 ];
 const PEQUENOS = [
-  { b: B.R3, id: 'agachar', txt: 'Agachar', ico: '⤓' },
+  { b: B.R3, id: 'agachar', txt: 'Agachar', ico: '⬇' },
   { b: B.ARRIBA, id: 'linterna', txt: 'Luz', ico: '🔦' },
   { b: B.SHARE, id: 'construir', txt: 'Construir', ico: '🔨' },
   { b: B.ABAJO, id: 'mapa', txt: 'Mapa', ico: '🗺' },
   { b: B.DER, id: 'movil', txt: 'Móvil', ico: '📱' },
-  { b: B.OPTIONS, id: 'pausa', txt: 'Pausa', ico: '❚❚' },
+  { b: B.OPTIONS, id: 'pausa', txt: 'Pausa', ico: '⏸' },
 ];
 
 export function crearTactil() {
@@ -50,11 +49,11 @@ export function crearTactil() {
   capa.innerHTML = `
     <div class="t-zona-mirar"></div>
     <div class="t-palanca" id="t-palanca"><div class="t-base"></div><div class="t-pomo"></div><span class="t-pista">Mover</span></div>
-    <div class="t-acciones">${BOTONES.map((o) => `<button class="t-boton ${o.clase || ''} t-${o.id}" data-b="${o.b}" aria-label="${o.txt}"><span class="t-ico" ${o.color ? `style="color:${o.color}"` : ''}>${o.ico}</span><span class="t-txt">${o.txt}</span></button>`).join('')}</div>
+    <div class="t-acciones">${BOTONES.map((o) => `<button class="t-boton ${o.clase || ''} t-${o.id}" data-b="${o.b}" aria-label="${o.txt}"><span class="t-ico" >${o.ico}</span><span class="t-txt">${o.txt}</span></button>`).join('')}</div>
     <div class="t-arriba">${PEQUENOS.map((o) => `<button class="t-mini t-${o.id}" data-b="${o.b}" aria-label="${o.txt}"><span class="t-ico">${o.ico}</span><span class="t-txt">${o.txt}</span></button>`).join('')}</div>`;
   document.body.appendChild(capa);
   // tamaño de los botones segun la pantalla (movil pequeño ... iPad grande)
-  const escala = () => capa.style.setProperty('--u', Math.max(0.62, Math.min(1, Math.min(innerHeight / 820, innerWidth / 1100))).toFixed(3));
+  const escala = () => capa.style.setProperty('--u', Math.max(0.7, Math.min(1, Math.min(innerHeight / 620, innerWidth / 1000))).toFixed(3));
   escala(); addEventListener('resize', escala);
 
   const palanca = capa.querySelector('#t-palanca'), pomo = palanca.querySelector('.t-pomo');
@@ -119,4 +118,12 @@ export function crearTactil() {
 export function pantallaCompleta() {
   const d = document.documentElement;
   try { (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d)?.catch?.(() => {}); } catch {}
+}
+
+/** cambia el texto (y el icono) de un boton: el de Usar dice lo que hace ("Abrir", "Leer"...) */
+const _etq = {};
+export function etiqueta(id, txt, ico) {
+  const k = txt + '|' + (ico || ''); if (_etq[id] === k) return; _etq[id] = k;
+  const b = document.querySelector(`#tactil .t-${id}`); if (!b) return;
+  b.querySelector('.t-txt').textContent = txt; if (ico) b.querySelector('.t-ico').textContent = ico;
 }

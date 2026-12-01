@@ -233,16 +233,15 @@ body.modo-tactil { touch-action: none; overscroll-behavior: none; -webkit-user-s
 .t-boton, .t-mini { position: absolute; border: 0; padding: 0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #fff; font-family: Inter, sans-serif; background: rgba(16, 22, 28, .48); box-shadow: inset 0 0 0 2px rgba(255,255,255,.38), 0 4px 14px rgba(0,0,0,.35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); touch-action: none; }
 .t-boton { width: calc(66px * var(--u)); height: calc(66px * var(--u)); }
 .t-boton .t-ico { font-size: calc(24px * var(--u)); line-height: 1; font-weight: 800; }
-.t-boton .t-txt, .t-mini .t-txt { font-size: calc(10px * var(--u)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.t-boton .t-txt, .t-mini .t-txt { font-size: calc(11px * var(--u)); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 .t-boton.pulsado, .t-mini.pulsado { background: rgba(79, 227, 255, .35); transform: scale(.93); }
 .t-acciones { position: absolute; right: env(safe-area-inset-right, 0px); bottom: 0; }
 .t-disparar { width: calc(104px * var(--u)); height: calc(104px * var(--u)); right: calc(28px * var(--u)); bottom: calc(32px * var(--u)); background: radial-gradient(circle at 40% 35%, rgba(79,198,214,.65), rgba(16,80,100,.6)); box-shadow: inset 0 0 0 3px rgba(190,245,255,.75), 0 6px 20px rgba(0,0,0,.45); }
 .t-disparar .t-ico { font-size: calc(34px * var(--u)); }
-.t-apuntar { right: calc(172px * var(--u)); bottom: calc(46px * var(--u)); }
-.t-usar    { right: calc(152px * var(--u)); bottom: calc(118px * var(--u)); }
-.t-agua    { right: calc(104px * var(--u)); bottom: calc(168px * var(--u)); }
-.t-saltar  { right: calc(36px * var(--u)); bottom: calc(184px * var(--u)); }
-.t-arma    { right: calc(250px * var(--u)); bottom: calc(26px * var(--u)); width: calc(58px * var(--u)); height: calc(58px * var(--u)); }
+.t-usar    { right: calc(156px * var(--u)); bottom: calc(36px * var(--u)); }
+.t-agua    { right: calc(150px * var(--u)); bottom: calc(132px * var(--u)); width: calc(58px * var(--u)); height: calc(58px * var(--u)); }
+.t-saltar  { right: calc(40px * var(--u)); bottom: calc(160px * var(--u)); }
+.t-arma    { right: calc(246px * var(--u)); bottom: calc(30px * var(--u)); width: calc(56px * var(--u)); height: calc(56px * var(--u)); }
 body.hay-uso .t-usar { background: rgba(255, 107, 107, .45); animation: latidoUsar 1s ease-in-out infinite; }
 @keyframes latidoUsar { 50% { box-shadow: inset 0 0 0 3px #ffb0b0, 0 0 26px rgba(255,107,107,.8); } }
 
@@ -251,7 +250,8 @@ body.hay-uso .t-usar { background: rgba(255, 107, 107, .45); animation: latidoUs
 .t-mini .t-ico { font-size: calc(17px * var(--u)); line-height: 1; }
 .t-mini .t-txt { font-size: calc(8.5px * var(--u)); }
 body:not(.es-dia) .t-construir { display: none; }
-body.en-guarida .t-linterna, body.en-guarida .t-agua, body.en-guarida .t-apuntar, body.en-guarida .t-disparar, body.en-guarida .t-arma { display: none; }
+body.en-guarida .t-linterna, body.en-guarida .t-agua, body.en-guarida .t-disparar, body.en-guarida .t-arma { display: none; }
+body.en-guarida .t-usar { right: calc(40px * var(--u)); bottom: calc(40px * var(--u)); width: calc(88px * var(--u)); height: calc(88px * var(--u)); }
 
 /* el HUD se recoloca para dejar sitio a los botones */
 body.modo-tactil #hud-abajo-der { right: auto; left: 50%; transform: translateX(-50%) scale(.82); transform-origin: bottom center; bottom: 6px; align-items: center; }
@@ -281,4 +281,102 @@ body.modo-tactil #prompt { top: 54%; }
   .telefono { height: 94vh; width: calc(94vh * .49); border-radius: 30px; padding: 9px; }
   #movil { padding: 0 3vw 3vh 0; }
   .capa .marco-panel, .capa .marco-menu { max-height: 94vh; overflow-y: auto; }
+}
+
+/* ================= MOVIL EN HORIZONTAL (pantallas bajas) ================= */
+/* el iPhone tiene la isla/muesca a un lado: nada importante debajo */
+#hud-arriba-izq { left: calc(env(safe-area-inset-left, 0px) + 18px); }
+#minimapa { right: calc(env(safe-area-inset-right, 0px) + 14px); }
+#hud-abajo-izq { left: calc(env(safe-area-inset-left, 0px) + 18px); }
+#hud-abajo-der { right: calc(env(safe-area-inset-right, 0px) + 18px); }
+@media (max-height: 500px) {
+  #hud-arriba-izq { top: 8px; left: calc(env(safe-area-inset-left, 0px) + 10px); }
+  #hud-fase { font-size: 24px; }
+  #hud-sub { display: none; }
+  #objetivos { font-size: 11px; max-width: 34vw; }
+  #objetivos li:nth-child(n+3) { display: none; }
+  body.modo-tactil #objetivos { display: block; margin-top: 52px; }
+  body.modo-tactil #objetivos li:nth-child(n+2) { display: none; }
+  #hud-arriba-centro { top: 6px; width: min(260px, 30vw); }
+  #hud-arriba-centro .barra-titulo { font-size: 11px; }
+  #hud-criaturas { font-size: 11px; margin-top: 3px; }
+  #minimapa, body.modo-tactil #minimapa { width: 92px; height: auto; top: 6px; right: calc(env(safe-area-inset-right, 0px) + 8px); }
+  #datos { display: none; }
+  #hud-abajo-izq, body.modo-tactil #hud-abajo-izq { transform: scale(.66); transform-origin: bottom left; bottom: 6px; left: calc(env(safe-area-inset-left, 0px) + 8px); }
+  #hud-abajo-der, body.modo-tactil #hud-abajo-der { transform: translateX(-50%) scale(.62); bottom: 2px; }
+  body:not(.modo-tactil) #hud-abajo-der { transform: scale(.66); transform-origin: bottom right; }
+  #aviso { font-size: 26px; top: 20%; max-width: 70vw; }
+  #aviso.pequeno { font-size: 14px; }
+  #prompt { font-size: 13px; padding: 6px 12px; top: auto !important; bottom: 34%; max-width: 50vw; text-align: center; }
+  #feed { font-size: 11px; top: 40%; left: calc(env(safe-area-inset-left, 0px) + 10px); }
+  #construir { transform: translateX(-50%) scale(.72); transform-origin: bottom center; bottom: 40px; }
+  #relleno-barra { width: 160px; }
+  .t-arriba { top: 36px !important; gap: 6px; }
+  .t-mini { width: 42px; height: 42px; }
+  .t-palanca { top: calc(100% - 120px); }
+  /* menus y paneles que quepan en la pantalla */
+  .capa { align-items: flex-start; padding: max(8px, env(safe-area-inset-top, 0px)) calc(env(safe-area-inset-right, 0px) + 8px) 8px calc(env(safe-area-inset-left, 0px) + 8px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .capa > * { margin: auto; }
+  .marco-menu { min-width: 0; padding: 12px 18px; gap: 6px; }
+  .marco-menu.ancho { min-width: 0; max-width: 94vw; }
+  .logo-menu { gap: 10px; margin-bottom: 2px; }
+  .logo-menu img { width: 46px; }
+  .logo-menu span { font-size: 44px; }
+  #botones-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-width: min(440px, 80vw); }
+  #botones-menu .mini { grid-column: 1 / -1; margin-top: 0; font-size: 10px; }
+  #elegir-dif { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+  #elegir-dif .mini { width: 100%; }
+  #elegir-dif .boton { flex: 1; }
+  .boton { padding: 8px 14px; font-size: 14px; }
+  .titulo-panel { font-size: 28px; }
+  .tabla-controles td { padding: 3px 6px; font-size: 12px; }
+  .marco-panel { padding: 12px 14px; gap: 8px; max-height: none; width: min(860px, calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))); }
+  .item { padding: 8px 10px; }
+  #texto-prologo { font-size: 16px; }
+  #texto-prologo p { margin-bottom: 10px; }
+  .ayuda { bottom: 8px; font-size: 11px; }
+  /* teclado de la casilla en dos columnas: pantalla a la izquierda, teclas a la derecha */
+  .marco-teclado { width: auto; display: grid; grid-template-columns: 170px 210px; gap: 8px 14px; padding: 12px 16px; }
+  .marco-teclado .titulo-teclado, .marco-teclado #pantalla-codigo, .marco-teclado #pista-codigo, .marco-teclado #b-cerrar-teclado { grid-column: 1; }
+  .marco-teclado .rejilla-teclas { grid-column: 2; grid-row: 1 / span 4; gap: 6px; }
+  #pantalla-codigo { font-size: 26px; padding: 8px; }
+  .tecla { font-size: 18px; padding: 8px 0; }
+  #teclado.cine { padding-right: 2vw; }
+  #teclado.cine .marco-teclado { transform: scale(.85); }
+  #lienzo-mapa { max-height: 82vh; }
+  #girar { font-size: 15px; }
+}
+
+/* ---------- aviso de pantalla completa en iPhone ---------- */
+.solo-iphone { display: none; }
+body.es-iphone:not(.app-instalada) .solo-iphone { display: block; }
+.marco-menu.iphone { max-width: 760px; align-items: stretch; text-align: left; }
+.marco-menu.iphone .titulo-panel { text-align: center; }
+.iphone-intro { margin: 0; color: var(--tenue); font-size: 14px; line-height: 1.45; }
+.iphone-intro b { color: var(--tinta); }
+.iphone-opciones { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; }
+.iphone-op { padding: 10px 14px; border: 1px solid var(--borde); border-radius: 12px; background: rgba(255,255,255,.04); }
+.iphone-op.recomendada { border-color: rgba(242, 192, 30, .6); background: rgba(242, 192, 30, .07); }
+.iphone-op h4 { margin: 0 0 6px; font-size: 14px; }
+.iphone-op ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.iphone-op li { margin-bottom: 4px; }
+.ico-compartir { display: inline-block; padding: 0 5px; border: 1.5px solid currentColor; border-radius: 4px; font-size: 11px; }
+.iphone-no { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--tenue); }
+@media (max-height: 500px) {
+  .iphone-opciones { gap: 8px; }
+  .iphone-op { padding: 8px 10px; }
+  .iphone-op ol, .iphone-intro { font-size: 12px; }
+}
+@media (max-width: 600px) { .iphone-opciones { grid-template-columns: 1fr; } }
+
+.iphone-pie { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.iphone-pie .iphone-intro { flex: 1 1 200px; }
+@media (max-height: 500px) {
+  .marco-menu.iphone { gap: 6px; padding: 10px 14px; max-height: none; }
+  .marco-menu.iphone .titulo-panel { font-size: 22px; }
+  .iphone-op h4 { font-size: 12.5px; margin-bottom: 3px; }
+  .iphone-op ol { font-size: 11.5px; line-height: 1.35; }
+  .iphone-op li { margin-bottom: 2px; }
+  .iphone-pie .iphone-intro { font-size: 11px; }
+  .iphone-pie .boton { padding: 7px 18px; }
 }

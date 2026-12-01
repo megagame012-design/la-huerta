@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="estilos.css">
 <link rel="icon" href="logo/lh.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/lh-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <canvas id="lienzo"></canvas>
@@ -82,6 +83,7 @@
       </div>
       <button id="b-infinito" class="boton oculto">Modo infinito</button>
       <button class="boton b-controles">Controles</button>
+      <button class="boton solo-iphone" id="b-ver-iphone">📲 Jugar a pantalla completa</button>
       <button class="boton" id="b-manual" onclick="window.open('manual.html', '_blank')">Manual del juego</button>
       <div class="mini" style="text-transform:none;letter-spacing:0;line-height:1.5;margin-top:10px">Créditos: personaje «Gangster 2255» de 00amza (Sketchfab, CC-BY 4.0) · Texturas de Poly Haven (CC0)</div>
     </div>
@@ -145,9 +147,9 @@
     <table class="tabla-controles">
       <tr><td>Pulgar izquierdo</td><td>Mover: la palanca aparece donde pones el dedo. Llévala hasta el borde para correr</td></tr>
       <tr><td>Arrastrar a la derecha</td><td>Mirar (también mientras mantienes Disparar)</td></tr>
-      <tr><td>💧 Disparar · ◎ Apuntar</td><td>Disparar y apuntar (la mira se pega a las criaturas)</td></tr>
-      <tr><td>✕ Saltar · ○ Usar</td><td>Saltar · abrir puertas, teclados y paneles (Usar parpadea cuando hay algo)</td></tr>
-      <tr><td>□ Agua · △ Arma</td><td>Rellenar agua (mantener) · cambiar de arma</td></tr>
+      <tr><td>💦 Disparar</td><td>Dispara y apunta solo: la vista se acerca y la mira busca a la criatura más cercana</td></tr>
+      <tr><td>✋ Abrir · Leer · Hablar…</td><td>El botón de usar dice lo que hace con lo que tienes delante y parpadea cuando hay algo</td></tr>
+      <tr><td>💧 Rellenar · ⬆ Saltar · 🔄 Arma</td><td>Rellenar agua (mantener) · saltar · cambiar de arma</td></tr>
       <tr><td>Botones de arriba</td><td>Agacharse, linterna, construir, mapa, móvil y pausa</td></tr>
     </table>
     <div class="mini" style="text-transform:none;letter-spacing:0">El juego detecta solo con qué juegas: si conectas un mando se esconden los botones de la pantalla, y si usas el teclado también.</div>
@@ -186,6 +188,36 @@
   </div>
 </div>
 
+<div id="aviso-iphone" class="capa oculto">
+  <div class="marco-menu ancho iphone">
+    <div class="titulo-panel">JUEGA A PANTALLA COMPLETA</div>
+    <p class="iphone-intro">En el iPhone, la barra de Safari quita mucho sitio. Tienes dos formas de quitarla:</p>
+    <div class="iphone-opciones">
+      <div class="iphone-op recomendada">
+        <h4>⭐ La mejor: añádelo a la pantalla de inicio</h4>
+        <ol>
+          <li>Toca el botón <b>Compartir</b> <span class="ico-compartir">⬆︎</span> (el cuadrado con una flecha hacia arriba) en la barra de Safari. Si no lo ves, toca primero los tres puntos <b>···</b>.</li>
+          <li>Desliza hacia abajo y toca <b>«Añadir a pantalla de inicio»</b>.</li>
+          <li>Toca <b>«Añadir»</b>.</li>
+          <li>Sal de Safari y abre <b>La Huerta</b> desde el icono <b>LH</b> de tu pantalla de inicio: se abre sin barras, como una app, y sin distracciones.</li>
+        </ol>
+      </div>
+      <div class="iphone-op">
+        <h4>⚡ Rápida: ocultar la barra</h4>
+        <ol>
+          <li>Toca el icono <b>aA</b> (o los tres puntos <b>···</b>) que hay junto a la dirección de la web.</li>
+          <li>Elige <b>«Ocultar barra de herramientas»</b>.</li>
+          <li>Para que vuelva, toca el borde de arriba de la pantalla.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="iphone-pie">
+      <p class="iphone-intro">Juega en <b>horizontal</b> y quita el modo silencio para oír el juego.</p>
+      <label class="iphone-no"><input type="checkbox" id="c-no-iphone"> No volver a mostrar</label>
+      <button id="b-cerrar-iphone" class="boton principal">Entendido</button>
+    </div>
+  </div>
+</div>
 <div id="clic-para-jugar" class="capa transparente oculto"><div class="pildora">Haz clic para seguir</div></div>
 <div id="fundido"></div>
 <div id="girar"><div class="icono-girar">📱</div>Gira el iPad o el móvil: La Huerta se juega en horizontal.</div>

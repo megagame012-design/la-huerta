@@ -1,0 +1,14 @@
+{
+  "name": "La Huerta",
+  "short_name": "La Huerta",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e1a22",
+  "theme_color": "#0e1a22",
+  "icons": [
+    { "src": "logo/lh-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "logo/lh-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

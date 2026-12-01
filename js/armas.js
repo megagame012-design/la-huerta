@@ -169,7 +169,9 @@ export class Armas {
     const m = this.modelos[this.actual];
     // apuntar (L2 en el mando, boton derecho del raton): la camara se acerca y el arma sube a la vista
     const quiereApuntar = activo && !this.ctx.modoConstruir && (this.apuntarRaton || (this.ctx.mando && this.ctx.mando.l2 > 0.3));
-    this.ads += ((quiereApuntar ? 1 : 0) - this.ads) * Math.min(1, dt * 12);
+    // en pantallas tactiles no hay boton de apuntar: al disparar se acerca un poco y la mira busca sola a la criatura
+    const autoTactil = activo && !this.ctx.modoConstruir && this.ctx.mando?.tactil && this.ctx.mando.r2 > 0.3;
+    this.ads += ((quiereApuntar ? 1 : autoTactil ? 0.45 : 0) - this.ads) * Math.min(1, dt * 12);
     this.apuntando = this.ads > 0.5;
     const cam = this.ctx.camara, fovObj = 72 - this.ads * (this.actual === 'manguera' ? 14 : 24);
     if (Math.abs(cam.fov - fovObj) > 0.05) { cam.fov += (fovObj - cam.fov) * Math.min(1, dt * 14); cam.updateProjectionMatrix(); }
@@ -178,7 +180,7 @@ export class Armas {
     this.ctx.apuntaEnemigo = false; jugador.friccion = 1;
     {
       const { origen, dir } = jugador.rayo();
-      let mejor = null, mejorAng = this.ads > 0.5 ? 0.14 : 0.09;
+      let mejor = null, mejorAng = autoTactil ? 0.24 : this.ads > 0.5 ? 0.14 : 0.09;
       for (const en of this.ctx.enemigos.lista) {
         if (!en.vivo || en.bajoTierra || (en.cfg.sombra && !en.iluminada)) continue;
         const c = (this._v ??= new THREE.Vector3()).set(en.x, en.h + en.alto * 0.55, -en.y).sub(origen);
@@ -192,7 +194,7 @@ export class Armas {
           jugador.friccion = 0.55;
           const objYaw = Math.atan2(-mejor.c.x, -mejor.c.z), objPitch = Math.atan2(mejor.c.y, Math.hypot(mejor.c.x, mejor.c.z));
           let dy = objYaw - jugador.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
-          const fuerza = (0.6 + this.ads * 2.4) * dt;
+          const fuerza = (autoTactil ? 5.5 : 0.6 + this.ads * 2.4) * dt;
           jugador.yaw += dy * fuerza; jugador.pitch += (objPitch - jugador.pitch) * fuerza;
         }
       }

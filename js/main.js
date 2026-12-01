@@ -13,7 +13,7 @@ import { Portal, GIRO, UMBRAL_X } from './portal.js';
 import { Hud } from './ui.js';
 import { aplicarMateriales, crearAgua, causticas, Cielo, Post, crearHojas, crearCesped, fusionarEstaticos, reloj as relojGraficos } from './graficos.js';
 import { mando, B, navegarMenus } from './mando.js';
-import { crearTactil, toque, pantallaCompleta } from './tactil.js';
+import { crearTactil, toque, pantallaCompleta, etiqueta } from './tactil.js';
 import { cargarProtagonista, animarProtagonista } from './protagonista.js';
 import { Movil } from './movil.js';
 const animarPersonaje = (p, dt, modo) => animarProtagonista(p, dt, modo === 'saludar' ? 'quieto' : modo);
@@ -146,6 +146,8 @@ let guarida = null, heroe = null, portal = null;
   for (const k in ctx.armas.modelos) ctx.armas.modelos[k].visible = k === ctx.armas.actual;
   $('estado-carga').classList.add('oculto');
   $('botones-menu').classList.remove('oculto');
+  // modo de prueba (solo para revisar la pantalla del movil): #prueba-tactil empieza una partida con los controles tactiles
+  if (location.hash === '#prueba-tactil') { toque.activo = true; setTimeout(() => { $('b-nueva').click(); document.querySelector('.dif[data-dif=normal]').click(); const p = () => { if (!$('prologo').classList.contains('oculto')) { $('prologo').click(); setTimeout(p, 150); } }; setTimeout(p, 300); }, 200); }
   if (localStorage.getItem(CLAVE)) $('b-continuar').classList.remove('oculto');
   try { const s = JSON.parse(localStorage.getItem(CLAVE) || 'null'); if (s && s.infinitoDesbloqueado) $('b-infinito').classList.remove('oculto'); } catch {}
   requestAnimationFrame(bucle);
@@ -175,7 +177,7 @@ function aplicarMejoras() {
 }
 
 // ------------------------------------------------------------------ capas y raton
-const capas = ['menu', 'prologo', 'pausa', 'controles', 'panel', 'resultado', 'teclado', 'movil'];
+const capas = ['menu', 'prologo', 'pausa', 'controles', 'panel', 'resultado', 'teclado', 'movil', 'aviso-iphone'];
 ctx.mando = mando;
 ctx.jugador.mando = mando;
 function capaAbierta() { return capas.some((c) => !$(c).classList.contains('oculto')); }
@@ -213,6 +215,21 @@ addEventListener('mando', (e) => { ctx.hud.aviso('🎮 Mando conectado', 2.5); $
 $('b-nueva').addEventListener('click', () => { despertar(); $('elegir-dif').classList.toggle('oculto'); });
 document.querySelectorAll('.dif').forEach((b) => b.addEventListener('click', () => { if (mando.tactil) pantallaCompleta(); nuevaPartida(b.dataset.dif); }));
 $('b-completa')?.addEventListener('click', () => pantallaCompleta());
+// iPhone: Safari no deja poner pantalla completa desde la web, asi que se explica como quitar la barra
+// o como añadir el juego a la pantalla de inicio (asi se abre como una app, sin barras)
+{
+  const esIphone = /iPhone|iPod/.test(navigator.userAgent);
+  const instalada = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+  document.body.classList.toggle('es-iphone', esIphone);
+  document.body.classList.toggle('app-instalada', instalada);
+  let noMostrar = false; try { noMostrar = localStorage.getItem('laHuerta_avisoIphone') === 'no'; } catch {}
+  if ((esIphone && !instalada && !noMostrar) || location.hash === '#prueba-iphone') { document.body.classList.add('es-iphone'); abrir('aviso-iphone'); }
+  $('b-ver-iphone')?.addEventListener('click', () => abrir('aviso-iphone'));
+  $('b-cerrar-iphone')?.addEventListener('click', () => {
+    try { if ($('c-no-iphone').checked) localStorage.setItem('laHuerta_avisoIphone', 'no'); } catch {}
+    cerrar('aviso-iphone');
+  });
+}
 $('b-continuar').addEventListener('click', () => { despertar(); const s = JSON.parse(localStorage.getItem(CLAVE)); cerrar('menu'); empezarDia(s, false); });
 $('b-infinito').addEventListener('click', () => {
   despertar(); const s = JSON.parse(localStorage.getItem(CLAVE)); s.infinito = true; if (s.dia < 11) s.dia = 11; cerrar('menu'); empezarDia(s, false);
@@ -954,6 +971,13 @@ addEventListener('keyup', (e) => { if (e.code === 'KeyR') rellenando = false; if
 addEventListener('mousedown', (e) => { if (e.button === 0 && !mando.tactil && jugando() && ctx.modoConstruir) { ctx.defensas.colocar(); ctx.hud.construir(true); } });
 
 // que hay cerca para usar con E
+// lo que pone el boton tactil de usar: el verbo de lo que tienes delante
+function verboUso(c) {
+  if (!c) return 'Usar';
+  const fijo = { nota: 'Leer', diario: 'Leer', ana: 'Hablar', tecladoCasilla: 'Teclear', subir: 'Subir', armero: 'Comprar', banco: 'Mejorar', catre: 'Guardar', piezas: 'Ver', mapa: 'Mapa', candado: 'Abrir', campana: 'Tocar', diluvio: 'Activar' }[c.id];
+  if (c.id === 'casilla' || c.id === 'salirCasilla') return ctx.puertaAbierta ? 'Cerrar' : 'Abrir';
+  return fijo || 'Usar';
+}
 function cercano() {
   const j = ctx.jugador;
   if (ctx.enGuarida) {
@@ -1083,12 +1107,17 @@ function paso(dt) {
 
     // prompt de uso
     const c = cercano();
-    const tE = mando.tactil ? '<b class="boton-tactil">Usar</b>' : mando.conectado ? '<b class="boton-mando" style="color:#ff6b9a">○</b>' : '<b>E</b>', tR = mando.tactil ? '<b class="boton-tactil">Agua</b>' : mando.conectado ? '<b class="boton-mando" style="color:#f2a7ff">□</b>' : '<b>R</b>';
+    const tE = mando.tactil ? '✋' : mando.conectado ? '<b class="boton-mando" style="color:#ff6b9a">○</b>' : '<b>E</b>', tR = mando.tactil ? '💧' : mando.conectado ? '<b class="boton-mando" style="color:#f2a7ff">□</b>' : '<b>R</b>';
     let txt = c ? `${tE} ${c.texto}` : null;
     if (!txt && enAgua && j.agua < j.aguaMax) txt = `${tR} (mantener) · Rellenar agua`;
-    if (!txt && ctx.modoConstruir) txt = ctx.defensas.error ? `<span style="color:#ff8a7a">${ctx.defensas.error}</span>` : `${mando.tactil ? 'Disparar' : mando.conectado ? 'R2' : 'Clic'} · colocar ${DEFENSAS[ctx.defensas.elegida].nombre}`;
+    if (!txt && ctx.modoConstruir) txt = ctx.defensas.error ? `<span style="color:#ff8a7a">${ctx.defensas.error}</span>` : `${mando.tactil ? 'Colocar' : mando.conectado ? 'R2' : 'Clic'} · colocar ${DEFENSAS[ctx.defensas.elegida].nombre}`;
     ctx.hud.prompt(txt);
     document.body.classList.toggle('hay-uso', !!c);
+    if (mando.tactil) {
+      etiqueta('usar', verboUso(c), '✋');
+      if (ctx.modoConstruir) { etiqueta('disparar', 'Colocar', '🔨'); etiqueta('agua', 'Vender', '💰'); etiqueta('arma', 'Cambiar', '🔄'); }
+      else { etiqueta('disparar', 'Disparar', '💦'); etiqueta('agua', 'Rellenar', '💧'); etiqueta('arma', 'Arma', '🔄'); }
+    }
     if (ctx.modoConstruir) ctx.defensas.actualizarConstruir(true);
 
     // mundo
